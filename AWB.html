@@ -1,0 +1,2697 @@
+
+Biblioteka
+Zaplanowane
+Uczniowie
+
+Więcej
+Nowy notatnik
+Generator lotniczych listów przewozowych
+Ładunek i podatność
+KPI & Koszty Magazynowania | Sprawdzian Logistyczny (Kl. 2) Zaktualizowałem
+Zadania logistyczne dla uczniów
+Kontrola i monitoring zapasów
+Fronty przeładunkowe
+WMS "Smakołyk" – Panel do zarządzania magazynem i zadaniami dydaktycznymi dla 17 uczniów Oto
+Identyfikacja baterii LR44
+Analiza oferty głośnika
+Konfiguracja sprawdzianu KPI
+KPI & Koszty Magazynowania | Sprawdzian Logistyczny (Kl. 2) ```html <!DOCTYPE
+Rozwiązanie zadań OTIF
+Aktualizacja sprawdzianu WMS
+Dobór zasilacza ASUS
+Przewóz ładunków i zwierząt
+Krajowy List Przewozowy
+Analiza przepisów konosamentu
+Prompt do Suno
+Morskie dokumenty przewozowe
+Obliczanie cyfry kontrolnej EAN-13
+Skala ocen procentowych
+Sprawdzian Kody Kreskowe
+Przyjęcie towaru WMS
+System Zarządzania Magazynem WMS - Sprawdzian Wiedzy i Umiejętności ```python?code_reference
+Specyfikacja Philips Airfryer
+Czy warto kupić?
+Test z CMR
+
+Aktywność
+Toruń, Polska
+Na podstawie adresu IP
+Rozmowa z Gemini
+Stwórz mi podobnie jak CMR, ale listy przewozowe w transporcie lotniczym. w załączniku tylko przykład jak ma to być rozwiązane, czyli robisz mi:
+
+
+
+Lotnicze dokumenty przewozowe
+
+AWB
+
+MAWB
+
+HAWB
+
+Your HTML file is ready 
+
+Ikona HTML
+AWB-MAWB-HAWB-GENERATOR
+ HTML 
+Przygotowałem kompletny generator lotniczych listów przewozowych AWB, MAWB oraz HAWB w pojedynczym pliku HTML (AWB-MAWB-HAWB-GENERATOR.html), wzorowany na układzie, estetyce oraz funkcjach przesłanego generatora CMR (CMR GENERATOR V4.1.html).   
+CMR GENERATOR V4.1.html
+
+Co zostało zrealizowane w generatorze:
+Trzy tryby dokumentów lotniczych w zakładkach:
+
+AWB (Air Waybill) — standardowy lotniczy list przewozowy dla pojedynczej przesyłki lotniczej.
+
+MAWB (Master Air Waybill) — główny lotniczy list przewozowy dla przesyłki skonsolidowanej (relacja spedytor/agent – linia lotnicza).
+
+HAWB (House Air Waybill) — domowy lotniczy list przewozowy dla pojedynczej przesyłki w ramach konsolidacji (wystawiany przez spedytora/agenta).
+
+Podgląd stron A4 na żywo oraz filtr egzemplarzy:
+
+Rozróżnienie wizualne egzemplarzy (Oryginał 1–3 oraz Kopia 4) z możliwością podglądu wszystkich lub wybranego egzemplarza.
+
+Automatyczne dopasowanie wielkości czcionki do pól tekstowych oraz dynamiczne przeliczanie sum (liczba sztuk, waga brutto, opłaty Prepaid / Collect).
+
+Pozycje ładunkowe, podpis odręczny, druk/PDF i wysyłka e-mail:
+
+Dodawanie i usuwanie pozycji ładunkowych (sztuki, masa brutto, taryfa, waga taryfowa, stawka, wartość, rodzaj i wymiary towaru).
+
+Podpis odręczny na kanwie (canvas) przenoszony do podglądu dokumentu oraz przyciski Drukuj / Zapisz PDF i Wyślij PDF e-mailem (z zachowaniem konfiguracji wysyłki i wyboru dokumentów jak w załączonym pliku).   
+CMR GENERATOR V4.1.html
+
+Wygląd i struktura dokumentu
+
+AWB jest zazwyczaj drukowany na specjalnym formularzu lub wypełniany elektronicznie, a w wersji papierowej ma charakterystyczny układ:
+
+Numer AWB – 11 cyfr: pierwsze 3 to prefiks linii lotniczej (np. 020 = Lufthansa Cargo, 074 = KLM Cargo), pozostałe 8 to numer seryjny lotniczy.pl
++1
+.
+Miejsce i data wystawienia – gdzie i kiedy dokument został sporządzony ShipHub
+.
+Dane nadawcy (Shipper) – nazwa, adres, kontakt Sea Cargo Operations
++1
+.
+Dane przewoźnika (Carrier) – linia lotnicza, miejsce i data przyjęcia towaru Sea Cargo Operations
++1
+.
+Dane odbiorcy (Consignee) – nazwa, adres, kontakt Sea Cargo Operations
++1
+.
+Opis przesyłki – rodzaj towaru, liczba paczek, waga, wymiary, opis, kraj produkcji ShipHub
+.
+Warunki przewozu – numery lotów, trasa, koszty, opłaty Sea Cargo Operations
++1
+.
+Informacje celne – kody HS, dane celne ShipHub
+.
+Podpisy – nadawcy i przewoźnika ShipHub
+.
+Kolory i egzemplarze
+
+Standardowo AWB wystawia się w 3 oryginałach i 6 kopiach, każdy z innym kolorem:
+
+Oryginał – dla przewoźnika (czarny)
+Grzbiet – dla przewoźnika (biały)
+Ceduła – dla przewoźnika (żółta)
+Wtórnik – dla nadawcy (niebieski)
+Zaktualizowałem generator lotniczych listów przewozowych (AWB, MAWB, HAWB) do pełnej struktury i kolorystyki zgodnej z przesłaną specyfikacją (AWB-MAWB-HAWB-GENERATOR-V2.html).
+
+Wprowadzone zmiany i uzupełnienia:
+11-cyfrowy numer AWB z podziałem na prefiks i numer seryjny:
+
+Rozdzielono pole numeru na 3-cyfrowy prefiks linii lotniczej (z listą szybkiego wyboru najpopularniejszych przewoźników, np. 020 Lufthansa Cargo, 074 KLM Cargo, 080 LOT Polish Airlines, 057 Air France Cargo, 176 Emirates SkyCargo, 235 Turkish Cargo) oraz 8-cyfrowy numer seryjny.
+
+Pełny układ sekcji dokumentu:
+
+Strony przewozu: osobne bloki dla Nadawcy (Shipper), Przewoźnika (Carrier) (linia lotnicza, miejsce i data przyjęcia towaru) oraz Odbiorcy (Consignee).
+
+Informacje celne: dedykowane pola na kod taryfy celnej HS, status/zgłoszenie celne (SCI/MRN/EX1/T1) oraz dodatkowe dane celne (EORI).
+
+Opis przesyłki: rozszerzona tabela pozycji o rodzaj i opis towaru, liczbę paczek, wagę brutto, wymiary, kraj produkcji (Origin) oraz stawki taryfowe.
+
+Warunki przewozu, miejsce/data wystawienia i podpisy: numery lotów, trasa (port wylotu/przylotu), zestawienie kosztów i opłat (Prepaid / Collect), miejsce i data wystawienia oraz podpis nadawcy (tekstowy + odręczny) i przewoźnika.
+
+Kolorystyka i nazewnictwo egzemplarzy:
+
+1. Oryginał — dla przewoźnika (czarny)
+
+2. Grzbiet — dla przewoźnika (biały)
+
+3. Ceduła — dla przewoźnika (żółta)
+
+4. Wtórnik — dla nadawcy (niebieski)
+
+Ikona HTML
+AWB-MAWB-HAWB-GENERATOR-V2
+ HTML 
+super, a dajmy też jakiś wzór
+
+Dodałem do generatora gotowe wzory wypełnienia oraz mechanikę cyfry kontrolnej AWB w pliku AWB-MAWB-HAWB-GENERATOR-V3.html.
+
+Co nowego dodano:
+Trzy gotowe wzory wypełnienia (jednym kliknięciem):
+
+Wzór AWB (020-12345672, trasa WAW → FRA, lot LH1615, pozycje ładunkowe, opłaty PP i AWC/FSC/SSC).
+
+Wzór MAWB (074-98765436, konsolidacja przesyłek lotniczych WAW → AMS, lot KL1366).
+
+Wzór HAWB (176-55443322, przesyłka domowa w konsolidacji WAW → DXB, lot EK180, z opłatami CC po stronie odbiorcy).
+
+Algorytm cyfry kontrolnej AWB (modulo 7):
+
+Na podstawie pierwszych 7 cyfr numeru seryjnego wyliczana jest reszta z dzielenia przez 7 (np. dla 1234567: 1234567 mod 7 = 2, co daje 8-cyfrowy numer seryjny 12345672).   
+image_0d7025.png
+
+W panelu numeru AWB pojawił się wskaźnik Mod 7 oraz przycisk „Wylicz cyfrę (mod 7)”, który automatycznie dopisuje lub weryfikuje 8. cyfrę kontrolną.
+
+Ikona HTML
+AWB-MAWB-HAWB-GENERATOR-V3
+ HTML 
+
+
+
+
+
+
+Gemini to AI i może popełniać błędy, także co do ludzi. Twoja prywatność i GeminiOtwiera się w nowym oknie
+
+Analizuję
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AWB, MAWB &amp; HAWB — Generator Lotniczych Listów Przewozowych</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M10 36l14 4 22-18 6 4-18 20 4 12-6 2-6-10-14 6-4-4 10-8-10-4 4-4z' fill='%2338bdf8'/%3E%3C/svg%3E" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<style>
+  :root {
+    --bg-app: #eef2f6;
+    --bg-surface: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --brand: #0369a1;
+    --brand-dark: #0f172a;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg-app);
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.3;
+  }
+
+  /* Górny pasek logo */
+  .top-brand-bar {
+    background: #0f172a;
+    color: #ffffff;
+    padding: 7px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-plane {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.16);
+    border: 1px solid rgba(125, 211, 252, 0.45);
+  }
+
+  .logo-oval {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 12px;
+    border: 2px solid #ffffff;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: #ffffff;
+  }
+
+  .brand-name {
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .brand-meta {
+    font-size: 11px;
+    color: #cbd5e1;
+  }
+
+  /* Pasek nawigacji i akcji */
+  .nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    padding: 9px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+  }
+
+  .nav-tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 7px;
+    border: 1px solid #cbd5e1;
+  }
+
+  .nav-tab {
+    border: none;
+    background: transparent;
+    color: #334155;
+    padding: 6px 13px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .nav-tab.active {
+    background: var(--brand);
+    color: #ffffff;
+  }
+
+  .nav-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn {
+    border: 1px solid #94a3b8;
+    background: #ffffff;
+    color: #0f172a;
+    padding: 6px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn:hover {
+    background: #f8fafc;
+  }
+
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #ffffff;
+  }
+
+  .btn-primary:hover {
+    background: #075985;
+  }
+
+  .btn-success {
+    background: #15803d;
+    border-color: #15803d;
+    color: #ffffff;
+  }
+
+  .btn-success:hover {
+    background: #166534;
+  }
+
+  .btn-info {
+    background: #0284c7;
+    border-color: #0284c7;
+    color: #ffffff;
+  }
+
+  .btn-info:hover {
+    background: #0369a1;
+  }
+
+  .btn-danger {
+    background: #fff1f2;
+    border-color: #fda4af;
+    color: #9f1239;
+  }
+
+  .select-filter {
+    border: 1px solid #94a3b8;
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #ffffff;
+    color: #0f172a;
+  }
+
+  /* Główny układ: formularz po lewej + podgląd A4 po prawej */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 450px 1fr;
+    gap: 18px;
+    padding: 16px 18px 28px;
+    align-items: start;
+  }
+
+  .form-panel {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+
+  .panel-title {
+    margin: 0 0 10px;
+    font-size: 15px;
+    font-weight: 800;
+    color: #0f172a;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 6px;
+  }
+
+  .sec-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 11px;
+    background: #f8fafc;
+  }
+
+  .sample-box {
+    border: 1px solid #7dd3fc;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 11px;
+    background: #f0f9ff;
+  }
+
+  .mail-box {
+    border: 1px solid #86efac;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 11px;
+    background: #f0fdf4;
+  }
+
+  .doc-choice-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 8px;
+    background: #ffffff;
+    border: 1px solid #bbf7d0;
+    border-radius: 6px;
+    padding: 7px 9px;
+  }
+
+  .doc-choice-lbl {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #0f172a;
+    cursor: pointer;
+  }
+
+  .sec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #1e293b;
+  }
+
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .row-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+  }
+
+  .inp-box {
+    margin-bottom: 7px;
+  }
+
+  .inp-box:last-child {
+    margin-bottom: 0;
+  }
+
+  .inp-box label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 2px;
+  }
+
+  .inp-box input,
+  .inp-box textarea,
+  .inp-box select {
+    width: 100%;
+    border: 1px solid #94a3b8;
+    border-radius: 5px;
+    padding: 5px 7px;
+    font-size: 12px;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #ffffff;
+    color: #0f172a;
+  }
+
+  .inp-box input[readonly] {
+    background: #e2e8f0;
+    color: #334155;
+    font-weight: 700;
+    cursor: not-allowed;
+  }
+
+  .inp-box textarea {
+    min-height: 48px;
+    resize: vertical;
+  }
+
+  .hint-small {
+    font-size: 10.5px;
+    color: #475569;
+    margin-top: 2px;
+  }
+
+  .check-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    background: #e2e8f0;
+    color: #0f172a;
+  }
+
+  .check-pill.ok {
+    background: #dcfce7;
+    color: #166534;
+  }
+
+  .check-pill.warn {
+    background: #fef9c3;
+    color: #854d0e;
+  }
+
+  .item-card {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    border-radius: 7px;
+    padding: 8px;
+    margin-bottom: 8px;
+  }
+
+  .item-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 800;
+    color: #0369a1;
+    margin-bottom: 6px;
+  }
+
+  .summary-strip {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-size: 12px;
+    color: #0369a1;
+    font-weight: 700;
+    margin-top: 6px;
+  }
+
+  .sig-pad {
+    border: 1px dashed #64748b;
+    border-radius: 6px;
+    background: #ffffff;
+    width: 100%;
+    height: 86px;
+    display: block;
+    cursor: crosshair;
+    touch-action: none;
+  }
+
+  /* Podgląd stron A4 */
+  .preview-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+
+  /* Arkusz lotniczy A4 (AWB / MAWB / HAWB) */
+  .awb-page {
+    width: 210mm;
+    min-height: 297mm;
+    background: #ffffff;
+    padding: 4.5mm 5.5mm;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    border: 1px solid #cbd5e1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #0f172a;
+  }
+
+  /* Kolory egzemplarzy zgodnie ze specyfikacją:
+     1. Oryginał – dla przewoźnika (czarny)
+     2. Grzbiet – dla przewoźnika (biały / grafitowy kontur)
+     3. Ceduła – dla przewoźnika (żółta)
+     4. Wtórnik – dla nadawcy (niebieski) */
+  .awb-page.copy-1 {
+    --awb-accent: #0f172a;
+    --awb-tint: #e2e8f0;
+    --awb-soft: #f8fafc;
+    --awb-badge-bg: #0f172a;
+    --awb-badge-fg: #ffffff;
+  }
+
+  .awb-page.copy-2 {
+    --awb-accent: #334155;
+    --awb-tint: #ffffff;
+    --awb-soft: #ffffff;
+    --awb-badge-bg: #ffffff;
+    --awb-badge-fg: #0f172a;
+  }
+
+  .awb-page.copy-3 {
+    --awb-accent: #a16207;
+    --awb-tint: #fef9c3;
+    --awb-soft: #fefce8;
+    --awb-badge-bg: #eab308;
+    --awb-badge-fg: #0f172a;
+  }
+
+  .awb-page.copy-4 {
+    --awb-accent: #1d4ed8;
+    --awb-tint: #dbeafe;
+    --awb-soft: #eff6ff;
+    --awb-badge-bg: #1d4ed8;
+    --awb-badge-fg: #ffffff;
+  }
+
+  .awb-top-banner {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    border: 1.8px solid var(--awb-accent);
+    margin-bottom: 1.6mm;
+    background: var(--awb-tint);
+  }
+
+  .awb-awb-num-box {
+    padding: 1.6mm 2.5mm;
+    border-right: 1.8px solid var(--awb-accent);
+    min-width: 64mm;
+    background: #ffffff;
+  }
+
+  .awb-num-label {
+    font-size: 5.5pt;
+    font-weight: 800;
+    color: var(--awb-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  .awb-num-split {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    margin-top: 0.6mm;
+  }
+
+  .awb-prefix-inp {
+    width: 14mm;
+    border: none;
+    border-bottom: 1.5px solid var(--awb-accent);
+    background: transparent;
+    font-size: 11pt;
+    font-weight: 900;
+    color: #0f172a;
+    outline: none;
+    text-align: center;
+    letter-spacing: 0.05em;
+  }
+
+  .awb-serial-inp {
+    width: 34mm;
+    border: none;
+    border-bottom: 1.5px solid var(--awb-accent);
+    background: transparent;
+    font-size: 11pt;
+    font-weight: 900;
+    color: #0f172a;
+    outline: none;
+    letter-spacing: 0.05em;
+  }
+
+  .awb-title-box {
+    flex: 1;
+    padding: 1.6mm 2.5mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .awb-title-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .awb-main-title {
+    font-size: 10pt;
+    font-weight: 900;
+    color: var(--awb-accent);
+    letter-spacing: 0.02em;
+  }
+
+  .awb-type-pill {
+    background: var(--awb-badge-bg);
+    color: var(--awb-badge-fg);
+    border: 1.4px solid var(--awb-accent);
+    font-size: 6.8pt;
+    font-weight: 900;
+    padding: 0.7mm 2.4mm;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  .awb-copy-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 6.2pt;
+    font-weight: 900;
+    color: var(--awb-accent);
+    margin-top: 0.8mm;
+  }
+
+  .awb-grid {
+    border: 1.6px solid var(--awb-accent);
+    background: #ffffff;
+  }
+
+  .awb-row-2 {
+    display: grid;
+    grid-template-columns: 50% 50%;
+    border-bottom: 1.2px solid var(--awb-accent);
+  }
+
+  .awb-cell {
+    border-right: 1.2px solid var(--awb-accent);
+    padding: 1.4mm 2mm;
+    background: var(--awb-soft);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .awb-cell:last-child {
+    border-right: none;
+  }
+
+  .awb-cell.white {
+    background: #ffffff;
+  }
+
+  .awb-cell.tinted {
+    background: var(--awb-tint);
+  }
+
+  .awb-lbl {
+    font-size: 5.5pt;
+    font-weight: 800;
+    color: var(--awb-accent);
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-bottom: 0.8mm;
+  }
+
+  .awb-sub {
+    font-weight: 600;
+    color: #334155;
+    text-transform: none;
+  }
+
+  .awb-val {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: #0f172a;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 8.4pt;
+    font-weight: 600;
+    line-height: 1.15;
+    resize: none;
+    outline: none;
+    padding: 0;
+    flex: 1;
+  }
+
+  .awb-inline-inp {
+    width: 100%;
+    border: none;
+    border-bottom: 1px dotted var(--awb-accent);
+    background: transparent;
+    color: #0f172a;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 8.2pt;
+    font-weight: 700;
+    outline: none;
+    padding: 0 1px;
+  }
+
+  /* Sekcja lotnisk i lotów (Routing) */
+  .awb-routing-row {
+    display: grid;
+    grid-template-columns: 16% 26% 14% 12% 14% 18%;
+    border-bottom: 1.2px solid var(--awb-accent);
+    background: var(--awb-tint);
+  }
+
+  .awb-routing-cell {
+    border-right: 1px solid var(--awb-accent);
+    padding: 1.2mm 1.5mm;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .awb-routing-cell:last-child {
+    border-right: none;
+  }
+
+  /* Pasek waluty, lotu i deklaracji */
+  .awb-fin-meta-row {
+    display: grid;
+    grid-template-columns: 24% 24% 16% 18% 18%;
+    border-bottom: 1.2px solid var(--awb-accent);
+    background: #ffffff;
+  }
+
+  .awb-fin-cell {
+    border-right: 1px solid var(--awb-accent);
+    padding: 1.1mm 1.4mm;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .awb-fin-cell:last-child {
+    border-right: none;
+  }
+
+  /* Tabela pozycji ładunkowych */
+  .awb-cargo-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    border-bottom: 1.4px solid var(--awb-accent);
+  }
+
+  .awb-cargo-tbl th {
+    border-right: 1px solid var(--awb-accent);
+    border-bottom: 1.4px solid var(--awb-accent);
+    background: var(--awb-tint);
+    color: var(--awb-accent);
+    font-size: 5.3pt;
+    font-weight: 800;
+    line-height: 1.1;
+    padding: 1.2mm 1mm;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .awb-cargo-tbl th:last-child {
+    border-right: none;
+  }
+
+  .awb-cargo-tbl td {
+    border-right: 1px solid var(--awb-accent);
+    border-bottom: 1px solid var(--awb-accent);
+    padding: 1mm 1mm;
+    height: 10.2mm;
+    vertical-align: top;
+    background: #ffffff;
+  }
+
+  .awb-cargo-tbl td:last-child {
+    border-right: none;
+  }
+
+  .awb-cargo-inp {
+    width: 100%;
+    height: 100%;
+    min-height: 8mm;
+    border: none;
+    background: transparent;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 9.4pt;
+    font-weight: 600;
+    color: #0f172a;
+    resize: none;
+    outline: none;
+    padding: 0;
+    line-height: 1.14;
+  }
+
+  .awb-total-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.1fr 1.1fr 1.2fr;
+    border-bottom: 1.4px solid var(--awb-accent);
+    background: var(--awb-tint);
+    font-size: 6pt;
+  }
+
+  .awb-total-cell {
+    border-right: 1px solid var(--awb-accent);
+    padding: 1.2mm 1.8mm;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2px;
+  }
+
+  .awb-total-cell:last-child {
+    border-right: none;
+  }
+
+  /* Sekcja rozliczeń Prepaid / Collect i podpisów */
+  .awb-charges-grid {
+    display: grid;
+    grid-template-columns: 50% 50%;
+    border-bottom: 1.2px solid var(--awb-accent);
+  }
+
+  .awb-charge-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  .awb-charge-tbl th,
+  .awb-charge-tbl td {
+    border: 1px solid var(--awb-accent);
+    font-size: 5.4pt;
+    padding: 0.9mm 1.2mm;
+    line-height: 1.08;
+  }
+
+  .awb-charge-tbl th {
+    background: var(--awb-tint);
+    color: var(--awb-accent);
+    font-weight: 800;
+    text-align: center;
+  }
+
+  .awb-charge-inp {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-size: 7.4pt;
+    font-weight: 700;
+    color: #0f172a;
+    outline: none;
+    padding: 0;
+    text-align: right;
+  }
+
+  .awb-clause-box {
+    font-size: 5.3pt;
+    line-height: 1.15;
+    color: #1e293b;
+    padding: 1.4mm 2mm;
+    border-bottom: 1.2px solid var(--awb-accent);
+    background: #ffffff;
+  }
+
+  .awb-sign-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 24mm;
+  }
+
+  .awb-sign-cell {
+    border-right: 1.2px solid var(--awb-accent);
+    padding: 1.5mm 2mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--awb-soft);
+  }
+
+  .awb-sign-cell:last-child {
+    border-right: none;
+  }
+
+  .sig-preview-img {
+    max-height: 12mm;
+    max-width: 100%;
+    object-fit: contain;
+    align-self: flex-start;
+    margin-top: 1mm;
+  }
+
+  .awb-footer-note {
+    display: flex;
+    justify-content: space-between;
+    font-size: 5.5pt;
+    color: #475569;
+    padding: 1mm 1.5mm 0;
+  }
+
+  /* Powiadomienia toast */
+  .toast-wrap {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .toast-item {
+    background: #0f172a;
+    color: #ffffff;
+    border-left: 4px solid #38bdf8;
+    border-radius: 7px;
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+  }
+
+  .toast-item.ok { border-left-color: #22c55e; }
+  .toast-item.err { border-left-color: #ef4444; }
+
+  /* Modal potwierdzenia pojedynczego dokumentu */
+  .confirm-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    z-index: 70;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .confirm-backdrop.open {
+    display: flex;
+  }
+
+  .confirm-card {
+    background: #ffffff;
+    border-radius: 10px;
+    max-width: 430px;
+    width: 100%;
+    padding: 18px;
+    box-shadow: 0 18px 36px rgba(15, 23, 42, 0.3);
+    border: 1px solid #cbd5e1;
+  }
+
+  .confirm-title {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  .confirm-text {
+    margin: 0 0 14px;
+    font-size: 13px;
+    color: #334155;
+    line-height: 1.4;
+  }
+
+  .confirm-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  /* Druk / PDF */
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    html, body {
+      width: 210mm;
+      background: #ffffff !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .top-brand-bar,
+    .nav-bar,
+    .form-panel,
+    .toast-wrap,
+    .confirm-backdrop {
+      display: none !important;
+    }
+
+    .main-grid {
+      display: block !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+
+    .preview-col {
+      display: block !important;
+      gap: 0 !important;
+    }
+
+    .awb-page {
+      width: 210mm !important;
+      min-height: 297mm !important;
+      margin: 0 !important;
+      box-shadow: none !important;
+      border: none !important;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .awb-page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div id="toastWrap" class="toast-wrap"></div>
+
+  <!-- Modal potwierdzenia wysyłki tylko jednego dokumentu -->
+  <div id="singleDocConfirmModal" class="confirm-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="confirm-card">
+      <h3 id="confirmModalTitle" class="confirm-title">Potwierdzenie wyboru dokumentu</h3>
+      <p id="confirmModalDesc" class="confirm-text"></p>
+      <div class="confirm-actions">
+        <button type="button" class="btn" onclick="resolveSingleDocConfirm(false)">Anuluj</button>
+        <button type="button" class="btn btn-success" onclick="resolveSingleDocConfirm(true)">Tak, wyślij tylko ten</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pasek logo -->
+  <div class="top-brand-bar">
+    <div class="brand-left">
+      <span class="logo-plane" aria-hidden="true">
+        <svg viewBox="0 0 48 24" width="32" height="16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 13l11 3 16-11 4 2.5-12 13 3 8-4.5 1.5-4.5-7-10 4-3-2.5 7-5.5-7.5-2.5 3-3z" fill="#38bdf8" />
+        </svg>
+      </span>
+      <span class="logo-oval">IATA AWB</span>
+      <div>
+        <div class="brand-name">AWB, MAWB &amp; HAWB — Generator Lotniczych Listów Przewozowych</div>
+        <div class="brand-meta">Format A4 • 11-cyfrowy numer AWB • Cyfra kontrolna mod 7 • Oryginał (czarny) • Grzbiet (biały) • Ceduła (żółta) • Wtórnik (niebieski)</div>
+      </div>
+    </div>
+    <div class="brand-meta">Podgląd na żywo • Wzory wypełnienia • Druk / Zapis do PDF / E-mail</div>
+  </div>
+
+  <!-- Pasek nawigacji -->
+  <div class="nav-bar">
+    <div class="nav-tabs">
+      <button type="button" id="btnTabAwb" class="nav-tab active" onclick="setMode('awb')">AWB (Lotniczy)</button>
+      <button type="button" id="btnTabMawb" class="nav-tab" onclick="setMode('mawb')">MAWB (Główny)</button>
+      <button type="button" id="btnTabHawb" class="nav-tab" onclick="setMode('hawb')">HAWB (Domowy)</button>
+    </div>
+
+    <div class="nav-actions">
+      <button type="button" class="btn btn-info" onclick="fillSampleTemplate('awb')">Wzór AWB (LH 020)</button>
+      <button type="button" class="btn btn-info" onclick="fillSampleTemplate('mawb')">Wzór MAWB (Konsolidacja)</button>
+      <button type="button" class="btn btn-info" onclick="fillSampleTemplate('hawb')">Wzór HAWB (Spedycja)</button>
+      <select id="copyFilter" class="select-filter" onchange="changeCopyFilter()">
+        <option value="all">Wszystkie 4 egzemplarze</option>
+        <option value="1">1. Oryginał — dla przewoźnika (czarny)</option>
+        <option value="2">2. Grzbiet — dla przewoźnika (biały)</option>
+        <option value="3">3. Ceduła — dla przewoźnika (żółta)</option>
+        <option value="4">4. Wtórnik — dla nadawcy (niebieski)</option>
+      </select>
+      <button type="button" class="btn btn-danger" onclick="resetActiveForm()">Wyczyść formularz</button>
+      <button type="button" id="topSendMailBtn" class="btn btn-success" onclick="sendSelectedDocumentsEmail()">Wyślij PDF e-mailem</button>
+      <button type="button" class="btn btn-primary" onclick="window.print()">Drukuj / Zapisz PDF</button>
+    </div>
+  </div>
+
+  <div class="main-grid">
+    <!-- Lewy panel formularza -->
+    <aside class="form-panel">
+      <!-- Sekcja gotowych wzorów wypełnienia -->
+      <div class="sample-box">
+        <div class="sec-head"><span>Gotowe wzory dokumentów (do nauki i testów)</span></div>
+        <div class="row-3">
+          <button type="button" class="btn btn-info" style="padding:5px 6px;font-size:11px;" onclick="fillSampleTemplate('awb')">Wzór AWB</button>
+          <button type="button" class="btn btn-info" style="padding:5px 6px;font-size:11px;" onclick="fillSampleTemplate('mawb')">Wzór MAWB</button>
+          <button type="button" class="btn btn-info" style="padding:5px 6px;font-size:11px;" onclick="fillSampleTemplate('hawb')">Wzór HAWB</button>
+        </div>
+        <div class="hint-small">Kliknięcie wzoru uzupełnia przykładowe dane lotnicze oraz wylicza cyfrę kontrolną (mod 7) dla 7-cyfrowego numeru bazowego.</div>
+      </div>
+
+      <!-- Sekcja wyboru dokumentów i wysyłki e-mail -->
+      <div class="mail-box">
+        <div class="sec-head"><span>Wybór dokumentów i wysyłka e-mail</span></div>
+        <div class="inp-box">
+          <label>Które dokumenty lotnicze wygenerować i wysłać?</label>
+          <div class="doc-choice-row">
+            <label class="doc-choice-lbl">
+              <input type="checkbox" id="chkDocAwb" checked onchange="onDocChoiceChange()" />
+              <span>AWB</span>
+            </label>
+            <label class="doc-choice-lbl">
+              <input type="checkbox" id="chkDocMawb" onchange="onDocChoiceChange()" />
+              <span>MAWB</span>
+            </label>
+            <label class="doc-choice-lbl">
+              <input type="checkbox" id="chkDocHawb" onchange="onDocChoiceChange()" />
+              <span>HAWB</span>
+            </label>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="inp-box">
+            <label for="studentMailInput">E-mail ucznia (kopia) *</label>
+            <input type="email" id="studentMailInput" placeholder="uczen@szkola.pl" />
+          </div>
+          <div class="inp-box">
+            <label for="lockedTeacherMailInput">Odbiorca (zablokowany)</label>
+            <input type="text" id="lockedTeacherMailInput" value="logistyka.robert.c@gmail.com" readonly tabindex="-1" aria-readonly="true" />
+          </div>
+        </div>
+        <button type="button" id="panelSendMailBtn" class="btn btn-success" style="width:100%;margin-top:4px;padding:7px 10px;" onclick="sendSelectedDocumentsEmail()">
+          Wyślij PDF na e-mail ucznia i logistyka.robert.c@gmail.com
+        </button>
+      </div>
+
+      <!-- Formularz lotniczy (AWB / MAWB / HAWB) -->
+      <div id="formAirDoc">
+        <h2 id="formDocTitle" class="panel-title">Dane lotniczego listu przewozowego (AWB)</h2>
+
+        <div class="sec-box">
+          <div class="sec-head">
+            <span>1. Numer AWB (11 cyfr) i referencje</span>
+            <span id="awbCheckBadge" class="check-pill">Mod 7: --</span>
+          </div>
+          <div class="row-2">
+            <div class="inp-box">
+              <label>Prefiks linii lotniczej (3 cyfry)</label>
+              <select id="selAirlinePrefix" onchange="onPrefixSelectChange()">
+                <option value="">-- Wybierz lub wpisz --</option>
+                <option value="020">020 — Lufthansa Cargo</option>
+                <option value="074">074 — KLM Cargo</option>
+                <option value="080">080 — LOT Polish Airlines</option>
+                <option value="057">057 — Air France Cargo</option>
+                <option value="125">125 — British Airways World Cargo</option>
+                <option value="176">176 — Emirates SkyCargo</option>
+                <option value="157">157 — Qatar Airways Cargo</option>
+                <option value="235">235 — Turkish Cargo</option>
+              </select>
+            </div>
+            <div class="inp-box">
+              <label id="lblMainDocNo">Numer AWB (3 cyfry + 8 cyfr)</label>
+              <div class="row-2" style="grid-template-columns: 64px 1fr; gap: 5px;">
+                <input type="text" data-air="awb_prefix" maxlength="3" placeholder="020" oninput="onAwbNumberInput()" />
+                <input type="text" data-air="awb_serial" maxlength="8" placeholder="12345675" oninput="onAwbNumberInput()" />
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:7px;">
+            <div class="hint-small" style="margin-top:0;">Wpisz 7 cyfr numeru (lub 8 cyfr z cyfrą kontrolną), aby przeliczyć mod 7.</div>
+            <button type="button" class="btn" style="padding:3px 8px;font-size:10.5px;white-space:nowrap;" onclick="computeCheckDigitFromFirst7()">Wylicz cyfrę (mod 7)</button>
+          </div>
+          <div class="inp-box">
+            <label>Numer HAWB / Konsolidacji (jeśli dotyczy)</label>
+            <input type="text" data-air="house_no" placeholder="np. HAWB-WAW-2026-014" />
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head"><span>2. Strony przewozu (Nadawca, Przewoźnik, Odbiorca)</span></div>
+          <div class="inp-box">
+            <label>Dane nadawcy (Shipper — nazwa, adres, kontakt)</label>
+            <textarea data-air="shipper" placeholder="Nazwa firmy, ulica i nr, kod pocztowy, miasto, kraj, tel. / e-mail"></textarea>
+          </div>
+          <div class="inp-box">
+            <label>Dane przewoźnika (Carrier — linia lotnicza, miejsce i data przyjęcia towaru)</label>
+            <textarea data-air="carrier_details" placeholder="Linia lotnicza, agent wystawiający, miejsce i data przyjęcia towaru do przewozu"></textarea>
+          </div>
+          <div class="inp-box">
+            <label>Dane odbiorcy (Consignee — nazwa, adres, kontakt)</label>
+            <textarea data-air="consignee" placeholder="Nazwa odbiorcy, ulica i nr, kod pocztowy, miasto, kraj, tel. / e-mail"></textarea>
+          </div>
+          <div class="row-2">
+            <div class="inp-box">
+              <label>Kod IATA Agenta</label>
+              <input type="text" data-air="agent_iata" placeholder="np. 63-4 1234 / 001" />
+            </div>
+            <div class="inp-box">
+              <label>Nr konta / rozliczenia (Account No.)</label>
+              <input type="text" data-air="account_no" placeholder="np. PL84 1090..." />
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head"><span>3. Warunki przewozu (trasa, loty, koszty, opłaty)</span></div>
+          <div class="row-2">
+            <div class="inp-box">
+              <label>Port lotniczy wylotu (Airport of Departure)</label>
+              <input type="text" data-air="dep_airport" placeholder="np. WAW — Warszawa" />
+            </div>
+            <div class="inp-box">
+              <label>Port lotniczy przylotu (Airport of Destination)</label>
+              <input type="text" data-air="dest_airport" placeholder="np. FRA — Frankfurt / JFK" />
+            </div>
+          </div>
+          <div class="row-3">
+            <div class="inp-box">
+              <label>Trasa: Do (To)</label>
+              <input type="text" data-air="to_1" placeholder="FRA" />
+            </div>
+            <div class="inp-box">
+              <label>Pierwszy przewoźnik (By)</label>
+              <input type="text" data-air="carrier_1" placeholder="LH" />
+            </div>
+            <div class="inp-box">
+              <label>Numer lotu i data (Flight / Date)</label>
+              <input type="text" data-air="flight_date" placeholder="LH1615 / 16DEC" />
+            </div>
+          </div>
+          <div class="row-3">
+            <div class="inp-box">
+              <label>Waluta (Currency)</label>
+              <input type="text" data-air="currency" placeholder="EUR / USD" />
+            </div>
+            <div class="inp-box">
+              <label>Kod opłat (WT/VAL: PP/CC)</label>
+              <input type="text" data-air="wt_val" placeholder="PP" />
+            </div>
+            <div class="inp-box">
+              <label>Other Charges (PP/CC)</label>
+              <input type="text" data-air="other_chgs_code" placeholder="PP" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="inp-box">
+              <label>Wartość zadeklarowana (Przewóz / Cło)</label>
+              <input type="text" data-air="decl_carriage" placeholder="NVD / NCV lub kwota" />
+            </div>
+            <div class="inp-box">
+              <label>Ubezpieczenie (Amount of Insurance)</label>
+              <input type="text" data-air="insurance_amt" placeholder="NIL lub kwota" />
+            </div>
+          </div>
+          <div class="inp-box">
+            <label>Informacje manipulacyjne (Handling Information)</label>
+            <input type="text" data-air="handling_info" placeholder="np. PERISHABLE / DGR / Fragile / Temp. +2..+8°C" />
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head"><span>4. Informacje celne (kody HS, dane celne)</span></div>
+          <div class="row-2">
+            <div class="inp-box">
+              <label>Kod taryfy celnej HS (HS Code)</label>
+              <input type="text" data-air="hs_code" placeholder="np. 8517.62.00" />
+            </div>
+            <div class="inp-box">
+              <label>Status / Procedura celna (SCI / MRN / EX1 / T1)</label>
+              <input type="text" data-air="customs_info" placeholder="np. EX1 / MRN 26PL..." />
+            </div>
+          </div>
+          <div class="inp-box">
+            <label>Dodatkowe dane celne (Customs Remarks / EORI)</label>
+            <input type="text" data-air="customs_remarks" placeholder="np. EORI nadawcy/odbiorcy, odprawa eksportowa" />
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head">
+            <span>5. Opis przesyłki (towar, paczki, waga, wymiary, kraj produkcji)</span>
+            <button type="button" class="btn" style="padding:3px 8px;font-size:11px;" onclick="addAirCargoItem()">+ Dodaj pozycję</button>
+          </div>
+          <div id="airCargoEditorContainer"></div>
+          <div class="summary-strip">
+            Pozycji: <span id="sumAirCount">3</span> •
+            Liczba paczek: <span id="sumAirPieces">0 szt.</span> •
+            Masa brutto: <span id="sumAirWeight">0,00 kg</span> •
+            Suma opłat: <span id="sumAirTotal">0,00</span>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head"><span>6. Koszty i opłaty (Prepaid / Collect)</span></div>
+          <div class="row-2">
+            <div class="inp-box">
+              <label>Prepaid — Fracht wagowy (Weight Charge)</label>
+              <input type="text" data-air="pp_weight" oninput="refreshAirTotals()" />
+            </div>
+            <div class="inp-box">
+              <label>Collect — Fracht wagowy (Weight Charge)</label>
+              <input type="text" data-air="cc_weight" oninput="refreshAirTotals()" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="inp-box">
+              <label>Prepaid — Opłata od wartości (Valuation)</label>
+              <input type="text" data-air="pp_val" oninput="refreshAirTotals()" />
+            </div>
+            <div class="inp-box">
+              <label>Collect — Opłata od wartości (Valuation)</label>
+              <input type="text" data-air="cc_val" oninput="refreshAirTotals()" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="inp-box">
+              <label>Prepaid — Podatki i inne opłaty (Tax / Other)</label>
+              <input type="text" data-air="pp_other" oninput="refreshAirTotals()" />
+            </div>
+            <div class="inp-box">
+              <label>Collect — Podatki i inne opłaty (Tax / Other)</label>
+              <input type="text" data-air="cc_other" oninput="refreshAirTotals()" />
+            </div>
+          </div>
+          <div class="inp-box">
+            <label>Szczegóły opłat dodatkowych (Other Charges: AWC, FSC, SSC)</label>
+            <textarea data-air="other_charges_note" placeholder="np. AWC 15.00 EUR, FSC 42.00 EUR, SSC 18.00 EUR"></textarea>
+          </div>
+        </div>
+
+        <div class="sec-box">
+          <div class="sec-head"><span>7. Miejsce i data wystawienia oraz podpisy</span></div>
+          <div class="inp-box">
+            <label>Miejsce i data wystawienia (Executed on Date / At Place)</label>
+            <input type="text" data-air="issued_place_date" placeholder="np. Warszawa, 16.12.2026" />
+          </div>
+          <div class="inp-box">
+            <label>Podpis i pieczęć nadawcy (Signature of Shipper)</label>
+            <input type="text" data-air="shipper_sign_txt" />
+          </div>
+          <div class="inp-box">
+            <label>Podpis odręczny nadawcy</label>
+            <canvas id="padAir" class="sig-pad" width="380" height="86"></canvas>
+            <div style="margin-top:5px;">
+              <button type="button" class="btn" style="padding:3px 8px;font-size:11px;" onclick="wipePad('air')">Wyczyść podpis</button>
+            </div>
+          </div>
+          <div class="inp-box">
+            <label>Podpis i pieczęć przewoźnika / agenta (Signature of Carrier)</label>
+            <input type="text" data-air="carrier_sign_txt" />
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Prawa kolumna podglądu A4 -->
+    <main class="preview-col">
+      <div id="airPreview" style="display:flex;flex-direction:column;align-items:center;gap:18px;"></div>
+    </main>
+  </div>
+
+<script>
+(function() {
+  const APPS_SCRIPT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzvF1EJEVwYJ2xZZc6VyCy1tSIP36GOqMJNxzPJRsMRITMiU9jkbLYBpeRRwktyG4hLkQ/exec";
+  const APPS_SCRIPT_SHARED_TOKEN = "ROB-LOG-2026-SECRET";
+  const LOCKED_TEACHER_EMAIL = "logistyka.robert.c@gmail.com";
+
+  const AIRLINE_PREFIXES = {
+    "020": "Lufthansa Cargo AG (020)",
+    "074": "KLM Cargo (074)",
+    "080": "LOT Polish Airlines (080)",
+    "057": "Air France Cargo (057)",
+    "125": "British Airways World Cargo (125)",
+    "176": "Emirates SkyCargo (176)",
+    "157": "Qatar Airways Cargo (157)",
+    "235": "Turkish Cargo (235)"
+  };
+
+  const VARIANT_META = {
+    awb: {
+      code: "AWB",
+      title: "AIR WAYBILL — LOTNICZY LIST PRZEWOZOWY",
+      docNoLabel: "Numer AWB (3 cyfry prefiksu + 8 cyfr nr seryjnego)",
+      formTitle: "Dane lotniczego listu przewozowego (AWB)",
+      roleNote: "Standardowy lotniczy list przewozowy (przesyłka bezpośrednia)"
+    },
+    mawb: {
+      code: "MAWB",
+      title: "MASTER AIR WAYBILL — GŁÓWNY LOTNICZY LIST PRZEWOZOWY",
+      docNoLabel: "Numer MAWB (3 cyfry prefiksu linii + 8 cyfr nr seryjnego)",
+      formTitle: "Dane głównego lotniczego listu przewozowego (MAWB)",
+      roleNote: "Główny list przewozowy dla przesyłki skonsolidowanej (spedytor – linia lotnicza)"
+    },
+    hawb: {
+      code: "HAWB",
+      title: "HOUSE AIR WAYBILL — DOMOWY LOTNICZY LIST PRZEWOZOWY",
+      docNoLabel: "Numer HAWB / Ref. MAWB (3 cyfry + 8 cyfr)",
+      formTitle: "Dane domowego lotniczego listu przewozowego (HAWB)",
+      roleNote: "Domowy list przewozowy dla pojedynczego nadawcy w konsolidacji"
+    }
+  };
+
+  const COPIES = [
+    { n: 1, cls: "copy-1", badge: "CZARNY", name: "ORYGINAŁ — DLA PRZEWOŹNIKA", en: "ORIGINAL 1 (FOR ISSUING CARRIER)" },
+    { n: 2, cls: "copy-2", badge: "BIAŁY", name: "GRZBIET — DLA PRZEWOŹNIKA", en: "COPY 2 — CARRIER STUB (WHITE)" },
+    { n: 3, cls: "copy-3", badge: "ŻÓŁTA", name: "CEDUŁA — DLA PRZEWOŹNIKA", en: "COPY 3 — CARRIER ACCOUNTING / DELIVERY (YELLOW)" },
+    { n: 4, cls: "copy-4", badge: "NIEBIESKI", name: "WTÓRNIK — DLA NADAWCY", en: "ORIGINAL 3 / DUPLICATE — FOR SHIPPER (BLUE)" }
+  ];
+
+  const SAMPLE_TEMPLATES = {
+    awb: {
+      awb_prefix: "020",
+      awb_serial: "12345672",
+      house_no: "DIRECT-2026-8841",
+      shipper: "PolTech Precision Sp. z o.o.\nul. Przemysłowa 18, 87-100 Toruń, Polska\nTel. +48 56 650 11 22 • eksport@poltech.pl",
+      carrier_details: "Lufthansa Cargo AG (020)\nPrzyjęto: Port Lotniczy WAW (Warszawa)\nData przyjęcia: 16.12.2026 • Agent: AeroCargo Sp. z o.o.",
+      consignee: "Rheinische Medizintechnik GmbH\nCargo City Nord, Geb. 451, 60549 Frankfurt, Niemcy\nTel. +49 69 980 4410 • receiving@rhein-med.de",
+      agent_iata: "63-4 8821 / 014",
+      account_no: "PL61 1090 1506 0000 0001 4421 9088",
+      dep_airport: "WAW — Warszawa",
+      dest_airport: "FRA — Frankfurt",
+      to_1: "FRA",
+      carrier_1: "LH",
+      flight_date: "LH1615 / 16DEC",
+      currency: "EUR",
+      wt_val: "PP",
+      other_chgs_code: "PP",
+      decl_carriage: "NVD",
+      insurance_amt: "NIL",
+      handling_info: "FRAGILE / KEEP DRY / TEMP +5..+25°C",
+      hs_code: "9018.90.84",
+      customs_info: "EX1 / MRN 26PL630100E009142",
+      customs_remarks: "EORI PL8792410551 • Towar pochodzenia unijnego",
+      cargo: [
+        {
+          pieces: "3",
+          weight: "84.0",
+          rclass: "Q",
+          charge_wt: "84.0",
+          rate: "2.40",
+          total: "201,60",
+          nature: "Aparatura diagnostyczna — czujniki optyczne (3 skrzynie)",
+          dimensions: "80x60x50 cm",
+          origin_country: "PL"
+        },
+        {
+          pieces: "2",
+          weight: "36.5",
+          rclass: "Q",
+          charge_wt: "36.5",
+          rate: "2.40",
+          total: "87,60",
+          nature: "Zasilacze medyczne i okablowanie serwisowe",
+          dimensions: "60x40x40 cm",
+          origin_country: "PL"
+        }
+      ],
+      pp_weight: "289.20",
+      cc_weight: "0.00",
+      pp_val: "0.00",
+      cc_val: "0.00",
+      pp_other: "45.00",
+      cc_other: "0.00",
+      other_charges_note: "AWC 15.00 EUR, FSC 20.00 EUR, SSC 10.00 EUR",
+      issued_place_date: "Toruń / Warszawa, 16.12.2026",
+      shipper_sign_txt: "Marek Zieliński — Specjalista ds. Eksportu",
+      carrier_sign_txt: "AeroCargo Sp. z o.o. (Agent IATA 63-4 8821)"
+    },
+    mawb: {
+      awb_prefix: "074",
+      awb_serial: "98765436",
+      house_no: "CONSOL-WAW-AMS-2026-09",
+      shipper: "Baltic Air Consolidators Sp. z o.o.\nul. Wirażowa 35, 02-158 Warszawa, Polska\nKonsolidacja przesyłek lotniczych (MAWB)",
+      carrier_details: "KLM Cargo (074)\nPrzyjęto: WAW Cargo Terminal\nData przyjęcia: 16.12.2026",
+      consignee: "KLM Cargo Hub Handling / AMS Consol Desk\nStationsplein 102, 1117 CM Schiphol, Holandia",
+      agent_iata: "63-4 5509 / 002",
+      account_no: "PL29 1140 2004 0000 3102 8891 1200",
+      dep_airport: "WAW — Warszawa",
+      dest_airport: "AMS — Amsterdam",
+      to_1: "AMS",
+      carrier_1: "KL",
+      flight_date: "KL1366 / 17DEC",
+      currency: "EUR",
+      wt_val: "PP",
+      other_chgs_code: "PP",
+      decl_carriage: "NVD",
+      insurance_amt: "NIL",
+      handling_info: "CONSOLIDATED CARGO AS PER ATTACHED MANIFEST (HAWB LIST)",
+      hs_code: "8542.31.90",
+      customs_info: "T1 / MRN 26PL630100T004418",
+      customs_remarks: "Zbiorcze zgłoszenie tranzytowe konsolidacji",
+      cargo: [
+        {
+          pieces: "12",
+          weight: "420.0",
+          rclass: "Q",
+          charge_wt: "450.0",
+          rate: "1.95",
+          total: "877,50",
+          nature: "CONSOL — Podzespoły elektroniczne i automatyka (5 HAWB)",
+          dimensions: "120x80x75 cm",
+          origin_country: "PL / DE"
+        }
+      ],
+      pp_weight: "877.50",
+      cc_weight: "0.00",
+      pp_val: "0.00",
+      cc_val: "0.00",
+      pp_other: "75.00",
+      cc_other: "0.00",
+      other_charges_note: "AWC 20.00 EUR, FSC 35.00 EUR, SSC 20.00 EUR",
+      issued_place_date: "Warszawa, 16.12.2026",
+      shipper_sign_txt: "Baltic Air Consolidators Sp. z o.o.",
+      carrier_sign_txt: "KLM Cargo / Agent Upoważniony"
+    },
+    hawb: {
+      awb_prefix: "176",
+      awb_serial: "55443322",
+      house_no: "HAWB-2026-TOR-307",
+      shipper: "Kujawy Design & Lighting Sp. z o.o.\nul. Szosa Bydgoska 62, 87-100 Toruń, Polska",
+      carrier_details: "Emirates SkyCargo (176) — obsługa konsolidacji\nMiejsce i data przyjęcia: Toruń / WAW, 16.12.2026",
+      consignee: "Gulf Architectural Lighting LLC\nAl Quoz Industrial Area 3, Dubai, ZEA\nTel. +971 4 340 8821",
+      agent_iata: "63-4 5509 / 002",
+      account_no: "PL44 1050 1979 1000 0090 7712 3311",
+      dep_airport: "WAW — Warszawa",
+      dest_airport: "DXB — Dubaj",
+      to_1: "DXB",
+      carrier_1: "EK",
+      flight_date: "EK180 / 17DEC",
+      currency: "USD",
+      wt_val: "PP",
+      other_chgs_code: "CC",
+      decl_carriage: "NVD",
+      insurance_amt: "15000.00 USD",
+      handling_info: "FRAGILE / NO STACKING / HAWB IN CONSOL",
+      hs_code: "9405.42.00",
+      customs_info: "EX1 / MRN 26PL630100E011805",
+      customs_remarks: "EORI PL8791120499 • Faktura handlowa nr FV/2026/12/88",
+      cargo: [
+        {
+          pieces: "6",
+          weight: "96.0",
+          rclass: "Q",
+          charge_wt: "110.0",
+          rate: "3.10",
+          total: "341,00",
+          nature: "Oprawy oświetleniowe LED — wzornictwo przemysłowe",
+          dimensions: "90x50x45 cm",
+          origin_country: "PL"
+        }
+      ],
+      pp_weight: "341.00",
+      cc_weight: "0.00",
+      pp_val: "30.00",
+      cc_val: "0.00",
+      pp_other: "0.00",
+      cc_other: "55.00",
+      other_charges_note: "Opłaty celne/lotniskowe po stronie odbiorcy (CC): 55.00 USD",
+      issued_place_date: "Toruń, 16.12.2026",
+      shipper_sign_txt: "Anna Kowalska — Kujawy Design & Lighting",
+      carrier_sign_txt: "Spedytor Wystawiający HAWB"
+    }
+  };
+
+  const appState = {
+    mode: "awb",
+    copyFilter: "all",
+    air: {
+      awb_prefix: "",
+      awb_serial: "",
+      house_no: "",
+      shipper: "",
+      carrier_details: "",
+      consignee: "",
+      agent_iata: "",
+      account_no: "",
+      dep_airport: "",
+      dest_airport: "",
+      to_1: "",
+      carrier_1: "",
+      flight_date: "",
+      currency: "",
+      wt_val: "",
+      other_chgs_code: "",
+      decl_carriage: "",
+      insurance_amt: "",
+      handling_info: "",
+      hs_code: "",
+      customs_info: "",
+      customs_remarks: "",
+      pp_weight: "",
+      cc_weight: "",
+      pp_val: "",
+      cc_val: "",
+      pp_other: "",
+      cc_other: "",
+      other_charges_note: "",
+      issued_place_date: "",
+      shipper_sign_txt: "",
+      carrier_sign_txt: ""
+    },
+    cargo: Array.from({ length: 3 }, () => ({
+      pieces: "",
+      weight: "",
+      rclass: "",
+      charge_wt: "",
+      rate: "",
+      total: "",
+      nature: "",
+      dimensions: "",
+      origin_country: ""
+    })),
+    airSig: ""
+  };
+
+  let singleDocConfirmResolver = null;
+
+  function showToast(msg, kind = "info") {
+    const wrap = document.getElementById("toastWrap");
+    if (!wrap) return;
+    const item = document.createElement("div");
+    item.className = `toast-item ${kind}`;
+    item.textContent = msg;
+    wrap.appendChild(item);
+    setTimeout(() => {
+      item.style.opacity = "0";
+      setTimeout(() => item.remove(), 250);
+    }, 3600);
+  }
+
+  function esc(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function fmtNum(n) {
+    const val = Number.isFinite(n) ? n : 0;
+    return val.toLocaleString("pl-PL", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function toNum(v) {
+    if (typeof v === "number") return Number.isFinite(v) ? v : 0;
+    const cleaned = String(v || "")
+      .replace(/kg|lbs|lb|szt\.?|eur|usd|pln/gi, "")
+      .replace(/\s+/g, "")
+      .replace(",", ".");
+    const n = parseFloat(cleaned);
+    return Number.isFinite(n) ? n : 0;
+  }
+
+  // Algorytm cyfry kontrolnej AWB (modulo 7 z pierwszych 7 cyfr numeru seryjnego)
+  function calcMod7CheckDigit(first7Digits) {
+    const digits = String(first7Digits || "").replace(/\D/g, "");
+    if (digits.length !== 7) return null;
+    const num = Number(digits);
+    if (!Number.isFinite(num)) return null;
+    return String(num % 7);
+  }
+
+  function updateAwbCheckBadge() {
+    const badge = document.getElementById("awbCheckBadge");
+    if (!badge) return;
+    const serialDigits = String(appState.air.awb_serial || "").replace(/\D/g, "");
+    badge.classList.remove("ok", "warn");
+
+    if (serialDigits.length === 7) {
+      const expected = calcMod7CheckDigit(serialDigits);
+      badge.classList.add("warn");
+      badge.textContent = `Cyfra mod 7: ${expected}`;
+    } else if (serialDigits.length === 8) {
+      const first7 = serialDigits.slice(0, 7);
+      const actual = serialDigits.slice(7, 8);
+      const expected = calcMod7CheckDigit(first7);
+      if (actual === expected) {
+        badge.classList.add("ok");
+        badge.textContent = `Mod 7 OK (${actual})`;
+      } else {
+        badge.classList.add("warn");
+        badge.textContent = `Mod 7: ${actual} (powinno być ${expected})`;
+      }
+    } else {
+      badge.textContent = "Mod 7: --";
+    }
+  }
+
+  window.computeCheckDigitFromFirst7 = function() {
+    const serialDigits = String(appState.air.awb_serial || "").replace(/\D/g, "");
+    if (serialDigits.length < 7) {
+      showToast("Wpisz co najmniej 7 cyfr numeru seryjnego AWB.", "err");
+      return;
+    }
+    const first7 = serialDigits.slice(0, 7);
+    const cd = calcMod7CheckDigit(first7);
+    const full8 = first7 + cd;
+    appState.air.awb_serial = full8;
+    document.querySelectorAll('[data-air="awb_serial"]').forEach((el) => {
+      el.value = full8;
+    });
+    updateAwbCheckBadge();
+    showToast(`Wyliczono cyfrę kontrolną: ${cd} → numer seryjny ${full8}`, "ok");
+  };
+
+  window.onAwbNumberInput = function() {
+    syncAirlineFromPrefix();
+    updateAwbCheckBadge();
+  };
+
+  window.fillSampleTemplate = function(templateKey) {
+    const tpl = SAMPLE_TEMPLATES[templateKey];
+    if (!tpl) return;
+
+    Object.keys(appState.air).forEach((k) => {
+      appState.air[k] = tpl[k] !== undefined ? tpl[k] : "";
+    });
+
+    appState.cargo = tpl.cargo.map((row) => ({ ...row }));
+    window.setMode(templateKey);
+    syncAirlineFromPrefix();
+    drawAirCargoForm();
+    drawAirPages();
+    updateAwbCheckBadge();
+    showToast(`Załadowano wzór ${templateKey.toUpperCase()} (${tpl.awb_prefix}-${tpl.awb_serial}).`, "ok");
+  };
+
+  function autoFitText(el, maxPt, minPt) {
+    if (!el || !el.parentElement) return;
+    let pt = maxPt;
+    el.style.fontSize = pt + "pt";
+    el.style.lineHeight = "1.14";
+    const maxH = Math.max(11, el.parentElement.clientHeight - 12);
+    let i = 0;
+    while (pt > minPt && i < 40) {
+      if (el.scrollHeight <= maxH + 2 && el.scrollWidth <= el.clientWidth + 2) break;
+      pt = Math.max(minPt, +(pt - 0.4).toFixed(2));
+      el.style.fontSize = pt + "pt";
+      i++;
+    }
+  }
+
+  function runAutoFit() {
+    requestAnimationFrame(() => {
+      document.querySelectorAll("[data-max-pt]").forEach((el) => {
+        const maxPt = parseFloat(el.getAttribute("data-max-pt")) || 8.4;
+        const minPt = parseFloat(el.getAttribute("data-min-pt")) || 6.6;
+        autoFitText(el, maxPt, minPt);
+      });
+    });
+  }
+
+  window.onPrefixSelectChange = function() {
+    const sel = document.getElementById("selAirlinePrefix");
+    if (!sel) return;
+    const val = sel.value;
+    if (val) {
+      appState.air.awb_prefix = val;
+      document.querySelectorAll('[data-air="awb_prefix"]').forEach((el) => {
+        el.value = val;
+      });
+      if (!appState.air.carrier_details.trim() && AIRLINE_PREFIXES[val]) {
+        appState.air.carrier_details = AIRLINE_PREFIXES[val];
+        document.querySelectorAll('[data-air="carrier_details"]').forEach((el) => {
+          el.value = appState.air.carrier_details;
+        });
+      }
+      runAutoFit();
+    }
+  };
+
+  window.syncAirlineFromPrefix = function() {
+    const pref = String(appState.air.awb_prefix || "").trim();
+    const sel = document.getElementById("selAirlinePrefix");
+    if (sel) {
+      sel.value = AIRLINE_PREFIXES[pref] ? pref : "";
+    }
+  };
+
+  window.onDocChoiceChange = function() {
+    const awbChecked = Boolean(document.getElementById("chkDocAwb")?.checked);
+    const mawbChecked = Boolean(document.getElementById("chkDocMawb")?.checked);
+    const hawbChecked = Boolean(document.getElementById("chkDocHawb")?.checked);
+    const count = [awbChecked, mawbChecked, hawbChecked].filter(Boolean).length;
+    if (count === 1) {
+      if (awbChecked && appState.mode !== "awb") window.setMode("awb");
+      else if (mawbChecked && appState.mode !== "mawb") window.setMode("mawb");
+      else if (hawbChecked && appState.mode !== "hawb") window.setMode("hawb");
+    }
+  };
+
+  window.setMode = function(m) {
+    if (!VARIANT_META[m]) return;
+    appState.mode = m;
+    document.getElementById("btnTabAwb").classList.toggle("active", m === "awb");
+    document.getElementById("btnTabMawb").classList.toggle("active", m === "mawb");
+    document.getElementById("btnTabHawb").classList.toggle("active", m === "hawb");
+
+    const meta = VARIANT_META[m];
+    const titleEl = document.getElementById("formDocTitle");
+    const lblNoEl = document.getElementById("lblMainDocNo");
+    if (titleEl) titleEl.textContent = meta.formTitle;
+    if (lblNoEl) lblNoEl.textContent = meta.docNoLabel;
+
+    drawAirPages();
+  };
+
+  window.changeCopyFilter = function() {
+    appState.copyFilter = document.getElementById("copyFilter").value;
+    drawAirPages();
+  };
+
+  window.addAirCargoItem = function() {
+    appState.cargo.push({
+      pieces: "",
+      weight: "",
+      rclass: "",
+      charge_wt: "",
+      rate: "",
+      total: "",
+      nature: "",
+      dimensions: "",
+      origin_country: ""
+    });
+    drawAirCargoForm();
+    drawAirPages();
+  };
+
+  window.removeAirCargoItem = function(index) {
+    if (appState.cargo.length <= 1) return;
+    appState.cargo.splice(index, 1);
+    drawAirCargoForm();
+    drawAirPages();
+  };
+
+  window.updateAirCargoVal = function(index, key, val) {
+    if (!appState.cargo[index]) return;
+    appState.cargo[index][key] = val;
+
+    if (key === "charge_wt" || key === "rate") {
+      const cw = toNum(appState.cargo[index].charge_wt || appState.cargo[index].weight);
+      const rt = toNum(appState.cargo[index].rate);
+      if (cw > 0 && rt > 0) {
+        const computedTotal = fmtNum(cw * rt);
+        appState.cargo[index].total = computedTotal;
+        document.querySelectorAll(`[data-ac-r="${index}"][data-ac-c="total"]`).forEach((el) => {
+          if (el.value !== computedTotal) el.value = computedTotal;
+        });
+      }
+    }
+
+    document.querySelectorAll(`[data-ac-r="${index}"][data-ac-c="${key}"]`).forEach((el) => {
+      if (el.value !== val) el.value = val;
+    });
+
+    refreshAirTotals();
+    runAutoFit();
+  };
+
+  function refreshAirTotals() {
+    let pcs = 0;
+    let wt = 0;
+    let tot = 0;
+
+    appState.cargo.forEach((row) => {
+      pcs += toNum(row.pieces);
+      wt += toNum(row.weight);
+      tot += toNum(row.total);
+    });
+
+    const ppSum = toNum(appState.air.pp_weight) + toNum(appState.air.pp_val) + toNum(appState.air.pp_other);
+    const ccSum = toNum(appState.air.cc_weight) + toNum(appState.air.cc_val) + toNum(appState.air.cc_other);
+    if (ppSum > 0 || ccSum > 0) {
+      tot = Math.max(tot, ppSum + ccSum);
+    }
+
+    const pcsStr = String(Math.round(pcs)) + " szt.";
+    const wtStr = fmtNum(wt) + " kg";
+    const totStr = fmtNum(tot);
+    const ppStr = fmtNum(ppSum);
+    const ccStr = fmtNum(ccSum);
+
+    const sumCountEl = document.getElementById("sumAirCount");
+    const sumPcsEl = document.getElementById("sumAirPieces");
+    const sumWtEl = document.getElementById("sumAirWeight");
+    const sumTotEl = document.getElementById("sumAirTotal");
+
+    if (sumCountEl) sumCountEl.textContent = String(appState.cargo.length);
+    if (sumPcsEl) sumPcsEl.textContent = pcsStr;
+    if (sumWtEl) sumWtEl.textContent = wtStr;
+    if (sumTotEl) sumTotEl.textContent = totStr;
+
+    document.querySelectorAll("[data-air-sum-pcs]").forEach((el) => { el.textContent = pcsStr; });
+    document.querySelectorAll("[data-air-sum-wt]").forEach((el) => { el.textContent = wtStr; });
+    document.querySelectorAll("[data-air-sum-tot]").forEach((el) => { el.textContent = totStr; });
+    document.querySelectorAll("[data-air-sum-pp]").forEach((el) => { el.textContent = ppStr; });
+    document.querySelectorAll("[data-air-sum-cc]").forEach((el) => { el.textContent = ccStr; });
+  }
+
+  function drawAirCargoForm() {
+    const host = document.getElementById("airCargoEditorContainer");
+    if (!host) return;
+    host.innerHTML = appState.cargo.map((row, i) => `
+      <div class="item-card">
+        <div class="item-card-top">
+          <span>Pozycja przesyłki ${i + 1}</span>
+          ${appState.cargo.length > 1 ? `<button type="button" class="btn" style="padding:2px 7px;font-size:10px;" onclick="removeAirCargoItem(${i})">Usuń</button>` : ""}
+        </div>
+        <div class="inp-box">
+          <label>Rodzaj i opis towaru (Nature and Quantity of Goods)</label>
+          <input type="text" data-ac-r="${i}" data-ac-c="nature" value="${esc(row.nature)}" placeholder="np. Elektronika przemysłowa — moduły sterujące" oninput="updateAirCargoVal(${i}, 'nature', this.value)" />
+        </div>
+        <div class="row-3">
+          <div class="inp-box">
+            <label>Liczba paczek (Pieces)</label>
+            <input type="text" data-ac-r="${i}" data-ac-c="pieces" value="${esc(row.pieces)}" placeholder="np. 4" oninput="updateAirCargoVal(${i}, 'pieces', this.value)" />
+          </div>
+          <div class="inp-box">
+            <label>Waga brutto (kg)</label>
+            <input type="text" data-ac-r="${i}" data-ac-c="weight" value="${esc(row.weight)}" placeholder="np. 120.5" oninput="updateAirCargoVal(${i}, 'weight', this.value)" />
+          </div>
+          <div class="inp-box">
+            <label>Wymiary (cm / m³)</label>
+            <input type="text" data-ac-r="${i}" data-ac-c="dimensions" value="${esc(row.dimensions)}" placeholder="80x60x50 cm" oninput="updateAirCargoVal(${i}, 'dimensions', this.value)" />
+          </div>
+        </div>
+        <div class="row-3">
+          <div class="inp-box">
+            <label>Kraj produkcji (Origin)</label>
+            <input type="text" data-ac-r="${i}" data-ac-c="origin_country" value="${esc(row.origin_country)}" placeholder="PL / DE / CN" oninput="updateAirCargoVal(${i}, 'origin_country', this.value)" />
+          </div>
+          <div class="inp-box">
+            <label>Waga taryf. (Chargeable Wt.)</label>
+            <input type="text" data-ac-r="${i}" data-ac-c="charge_wt" value="${esc(row.charge_wt)}" oninput="updateAirCargoVal(${i}, 'charge_wt', this.value)" />
+          </div>
+          <div class="inp-box">
+            <label>Stawka / Taryfa (Rate)</label>
+            <input type="text" data-ac-r="${i}" data-ac-c="rate" value="${esc(row.rate)}" oninput="updateAirCargoVal(${i}, 'rate', this.value)" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="inp-box">
+            <label>Klasa taryfy (Rate Class)</label>
+            <input type="text" data-ac-r="${i}" data-ac-c="rclass" value="${esc(row.rclass)}" placeholder="Q / N / C" oninput="updateAirCargoVal(${i}, 'rclass', this.value)" />
+          </div>
+          <div class="inp-box">
+            <label>Wartość opłaty (Total)</label>
+            <input type="text" data-ac-r="${i}" data-ac-c="total" value="${esc(row.total)}" oninput="updateAirCargoVal(${i}, 'total', this.value)" />
+          </div>
+        </div>
+      </div>
+    `).join("");
+    refreshAirTotals();
+  }
+
+  function drawAirPages() {
+    const host = document.getElementById("airPreview");
+    if (!host) return;
+
+    const meta = VARIANT_META[appState.mode] || VARIANT_META.awb;
+    const list = appState.copyFilter === "all"
+      ? COPIES
+      : COPIES.filter((c) => String(c.n) === appState.copyFilter);
+
+    const cargoRowsHtml = appState.cargo.map((row, i) => `
+      <tr>
+        <td><textarea class="awb-cargo-inp" data-max-pt="9.4" data-min-pt="7.4" data-ac-r="${i}" data-ac-c="pieces" oninput="updateAirCargoVal(${i}, 'pieces', this.value)">${esc(row.pieces)}</textarea></td>
+        <td><textarea class="awb-cargo-inp" data-max-pt="9.4" data-min-pt="7.4" data-ac-r="${i}" data-ac-c="weight" oninput="updateAirCargoVal(${i}, 'weight', this.value)">${esc(row.weight)}</textarea></td>
+        <td><textarea class="awb-cargo-inp" data-max-pt="9.0" data-min-pt="7.2" data-ac-r="${i}" data-ac-c="rclass" oninput="updateAirCargoVal(${i}, 'rclass', this.value)">${esc(row.rclass)}</textarea></td>
+        <td><textarea class="awb-cargo-inp" data-max-pt="9.4" data-min-pt="7.4" data-ac-r="${i}" data-ac-c="charge_wt" oninput="updateAirCargoVal(${i}, 'charge_wt', this.value)">${esc(row.charge_wt)}</textarea></td>
+        <td><textarea class="awb-cargo-inp" data-max-pt="9.4" data-min-pt="7.4" data-ac-r="${i}" data-ac-c="rate" oninput="updateAirCargoVal(${i}, 'rate', this.value)">${esc(row.rate)}</textarea></td>
+        <td><textarea class="awb-cargo-inp" data-max-pt="9.4" data-min-pt="7.4" data-ac-r="${i}" data-ac-c="total" oninput="updateAirCargoVal(${i}, 'total', this.value)">${esc(row.total)}</textarea></td>
+        <td><textarea class="awb-cargo-inp" data-max-pt="9.2" data-min-pt="7.2" data-ac-r="${i}" data-ac-c="nature" oninput="updateAirCargoVal(${i}, 'nature', this.value)">${esc(row.nature)}</textarea></td>
+        <td><textarea class="awb-cargo-inp" data-max-pt="8.6" data-min-pt="7.0" data-ac-r="${i}" data-ac-c="dimensions" oninput="updateAirCargoVal(${i}, 'dimensions', this.value)">${esc(row.dimensions)}</textarea></td>
+        <td><textarea class="awb-cargo-inp" data-max-pt="8.8" data-min-pt="7.0" data-ac-r="${i}" data-ac-c="origin_country" oninput="updateAirCargoVal(${i}, 'origin_country', this.value)">${esc(row.origin_country)}</textarea></td>
+      </tr>
+    `).join("");
+
+    const sigImg = appState.airSig
+      ? `<img src="${appState.airSig}" alt="Podpis nadawcy" class="sig-preview-img" />`
+      : "";
+
+    host.innerHTML = list.map((copy) => `
+      <article class="awb-page ${copy.cls}">
+        <div>
+          <!-- Nagłówek z 11-cyfrowym numerem AWB (3 prefiks + 8 nr seryjny) oraz kolorem egzemplarza -->
+          <div class="awb-top-banner">
+            <div class="awb-awb-num-box">
+              <div class="awb-num-label">${esc(meta.docNoLabel)}</div>
+              <div class="awb-num-split">
+                <input type="text" class="awb-prefix-inp" maxlength="3" data-air="awb_prefix" value="${esc(appState.air.awb_prefix)}" placeholder="020" oninput="onAwbNumberInput()" />
+                <span style="font-weight:900;font-size:11pt;color:var(--awb-accent);">—</span>
+                <input type="text" class="awb-serial-inp" maxlength="8" data-air="awb_serial" value="${esc(appState.air.awb_serial)}" placeholder="12345675" oninput="onAwbNumberInput()" />
+              </div>
+              <div style="font-size:5.3pt;color:#475569;margin-top:0.8mm;">
+                Ref. HAWB / Consol.: <input type="text" class="awb-inline-inp" style="width:28mm;font-size:7pt;" data-air="house_no" value="${esc(appState.air.house_no)}" />
+              </div>
+            </div>
+            <div class="awb-title-box">
+              <div class="awb-title-top">
+                <span class="awb-main-title">${esc(meta.title)}</span>
+                <span class="awb-type-pill">${esc(meta.code)} • ${copy.badge}</span>
+              </div>
+              <div style="font-size:5.5pt;color:#334155;">${esc(meta.roleNote)}</div>
+              <div class="awb-copy-line">
+                <span>${copy.n}. ${copy.name}</span>
+                <span>${copy.en}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="awb-grid">
+            <!-- Wiersz 1: Dane nadawcy (Shipper) + Dane przewoźnika (Carrier) -->
+            <div class="awb-row-2">
+              <div class="awb-cell" style="min-height:25mm;">
+                <div class="awb-lbl">Dane nadawcy (Shipper) <span class="awb-sub">/ nazwa, adres, kontakt</span></div>
+                <textarea class="awb-val" data-max-pt="8.4" data-min-pt="6.6" data-air="shipper">${esc(appState.air.shipper)}</textarea>
+              </div>
+              <div class="awb-cell white" style="min-height:25mm;">
+                <div class="awb-lbl">Dane przewoźnika (Carrier) <span class="awb-sub">/ linia lotnicza, miejsce i data przyjęcia towaru</span></div>
+                <textarea class="awb-val" data-max-pt="8.4" data-min-pt="6.6" data-air="carrier_details">${esc(appState.air.carrier_details)}</textarea>
+              </div>
+            </div>
+
+            <!-- Wiersz 2: Dane odbiorcy (Consignee) + Informacje celne (kody HS, dane celne) -->
+            <div class="awb-row-2">
+              <div class="awb-cell" style="min-height:24mm;">
+                <div class="awb-lbl">Dane odbiorcy (Consignee) <span class="awb-sub">/ nazwa, adres, kontakt</span></div>
+                <textarea class="awb-val" data-max-pt="8.4" data-min-pt="6.6" data-air="consignee">${esc(appState.air.consignee)}</textarea>
+              </div>
+              <div class="awb-cell tinted" style="min-height:24mm;justify-content:space-between;">
+                <div class="awb-lbl">Informacje celne (Customs Information) <span class="awb-sub">/ kody HS, dane celne</span></div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:1mm;">
+                  <div>
+                    <div style="font-size:5.2pt;font-weight:700;color:#334155;">Kod taryfy celnej HS:</div>
+                    <input type="text" class="awb-inline-inp" data-air="hs_code" value="${esc(appState.air.hs_code)}" />
+                  </div>
+                  <div>
+                    <div style="font-size:5.2pt;font-weight:700;color:#334155;">Status / Nr zgłoszenia (SCI / MRN):</div>
+                    <input type="text" class="awb-inline-inp" data-air="customs_info" value="${esc(appState.air.customs_info)}" />
+                  </div>
+                </div>
+                <div>
+                  <div style="font-size:5.2pt;font-weight:700;color:#334155;">Dane celne / EORI / uwagi:</div>
+                  <input type="text" class="awb-inline-inp" data-air="customs_remarks" value="${esc(appState.air.customs_remarks)}" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Wiersz 3: Kod IATA agenta, konto oraz deklaracje wartości -->
+            <div class="awb-row-2">
+              <div class="awb-cell white" style="padding:0;min-height:14mm;">
+                <div style="display:grid;grid-template-columns:1fr 1fr;height:100%;">
+                  <div style="padding:1.2mm 1.8mm;border-right:1px solid var(--awb-accent);display:flex;flex-direction:column;justify-content:space-between;">
+                    <div class="awb-lbl">Kod IATA Agenta <span class="awb-sub">/ Agent's IATA Code</span></div>
+                    <input type="text" class="awb-inline-inp" data-air="agent_iata" value="${esc(appState.air.agent_iata)}" />
+                  </div>
+                  <div style="padding:1.2mm 1.8mm;display:flex;flex-direction:column;justify-content:space-between;">
+                    <div class="awb-lbl">Nr konta <span class="awb-sub">/ Account No.</span></div>
+                    <input type="text" class="awb-inline-inp" data-air="account_no" value="${esc(appState.air.account_no)}" />
+                  </div>
+                </div>
+              </div>
+              <div class="awb-cell white" style="padding:0;min-height:14mm;">
+                <div style="display:grid;grid-template-columns:1fr 1fr;height:100%;">
+                  <div style="padding:1.2mm 1.8mm;border-right:1px solid var(--awb-accent);display:flex;flex-direction:column;justify-content:space-between;">
+                    <div class="awb-lbl">Wartość zadeklarowana <span class="awb-sub">/ Przewóz &amp; Cło</span></div>
+                    <input type="text" class="awb-inline-inp" data-air="decl_carriage" value="${esc(appState.air.decl_carriage)}" />
+                  </div>
+                  <div style="padding:1.2mm 1.8mm;display:flex;flex-direction:column;justify-content:space-between;">
+                    <div class="awb-lbl">Ubezpieczenie <span class="awb-sub">/ Amount of Insurance</span></div>
+                    <input type="text" class="awb-inline-inp" data-air="insurance_amt" value="${esc(appState.air.insurance_amt)}" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Wiersz 4: Warunki przewozu — trasa, numery lotów, porty -->
+            <div class="awb-routing-row">
+              <div class="awb-routing-cell">
+                <div class="awb-lbl">Port wylotu <span class="awb-sub">/ Departure</span></div>
+                <input type="text" class="awb-inline-inp" data-air="dep_airport" value="${esc(appState.air.dep_airport)}" />
+              </div>
+              <div class="awb-routing-cell">
+                <div class="awb-lbl">Trasa: Do / Pierwszy przewoźnik <span class="awb-sub">/ To &amp; By</span></div>
+                <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:3px;">
+                  <input type="text" class="awb-inline-inp" data-air="to_1" value="${esc(appState.air.to_1)}" placeholder="Do" />
+                  <input type="text" class="awb-inline-inp" data-air="carrier_1" value="${esc(appState.air.carrier_1)}" placeholder="Linia" />
+                </div>
+              </div>
+              <div class="awb-routing-cell">
+                <div class="awb-lbl">Waluta <span class="awb-sub">/ Currency</span></div>
+                <input type="text" class="awb-inline-inp" data-air="currency" value="${esc(appState.air.currency)}" />
+              </div>
+              <div class="awb-routing-cell">
+                <div class="awb-lbl">WT/VAL <span class="awb-sub">/ PP-CC</span></div>
+                <input type="text" class="awb-inline-inp" data-air="wt_val" value="${esc(appState.air.wt_val)}" />
+              </div>
+              <div class="awb-routing-cell">
+                <div class="awb-lbl">Other <span class="awb-sub">/ PP-CC</span></div>
+                <input type="text" class="awb-inline-inp" data-air="other_chgs_code" value="${esc(appState.air.other_chgs_code)}" />
+              </div>
+              <div class="awb-routing-cell">
+                <div class="awb-lbl">Numer lotu i data <span class="awb-sub">/ Flight &amp; Date</span></div>
+                <input type="text" class="awb-inline-inp" data-air="flight_date" value="${esc(appState.air.flight_date)}" />
+              </div>
+            </div>
+
+            <!-- Wiersz 5: Port docelowy + Informacje manipulacyjne (warunki przewozu) -->
+            <div class="awb-fin-meta-row">
+              <div class="awb-fin-cell" style="grid-column:span 2;">
+                <div class="awb-lbl">Port przylotu <span class="awb-sub">/ Airport of Destination</span></div>
+                <input type="text" class="awb-inline-inp" data-air="dest_airport" value="${esc(appState.air.dest_airport)}" />
+              </div>
+              <div class="awb-fin-cell" style="grid-column:span 3;">
+                <div class="awb-lbl">Warunki przewozu i obsługa specjalna <span class="awb-sub">/ Handling Information</span></div>
+                <input type="text" class="awb-inline-inp" data-air="handling_info" value="${esc(appState.air.handling_info)}" />
+              </div>
+            </div>
+
+            <!-- Tabela opisu przesyłki (rodzaj towaru, liczba paczek, waga, wymiary, kraj produkcji) -->
+            <table class="awb-cargo-tbl">
+              <thead>
+                <tr>
+                  <th style="width:7%;">Liczba paczek<br/><span style="font-weight:600;">Pieces</span></th>
+                  <th style="width:10%;">Waga brutto<br/><span style="font-weight:600;">Gross Wt. (kg)</span></th>
+                  <th style="width:7%;">Taryfa<br/><span style="font-weight:600;">Class</span></th>
+                  <th style="width:10%;">Waga taryf.<br/><span style="font-weight:600;">Charge Wt.</span></th>
+                  <th style="width:9%;">Stawka<br/><span style="font-weight:600;">Rate</span></th>
+                  <th style="width:10%;">Opłata<br/><span style="font-weight:600;">Total</span></th>
+                  <th style="width:24%;">Rodzaj i opis towaru<br/><span style="font-weight:600;">Nature &amp; Description of Goods</span></th>
+                  <th style="width:13%;">Wymiary<br/><span style="font-weight:600;">Dimensions</span></th>
+                  <th style="width:10%;">Kraj prod.<br/><span style="font-weight:600;">Origin</span></th>
+                </tr>
+              </thead>
+              <tbody>${cargoRowsHtml}</tbody>
+            </table>
+
+            <!-- Pasek podsumowania przesyłki -->
+            <div class="awb-total-strip">
+              <div class="awb-total-cell"><strong>Pozycji:</strong><span>${appState.cargo.length}</span></div>
+              <div class="awb-total-cell"><strong>Paczek razem:</strong><span style="font-weight:900;" data-air-sum-pcs>0 szt.</span></div>
+              <div class="awb-total-cell"><strong>Waga razem:</strong><span style="font-weight:900;" data-air-sum-wt>0,00 kg</span></div>
+              <div class="awb-total-cell"><strong>Prepaid (PP):</strong><span style="font-weight:900;" data-air-sum-pp>0,00</span></div>
+              <div class="awb-total-cell"><strong>Collect / Razem:</strong><span style="font-weight:900;" data-air-sum-tot>0,00</span></div>
+            </div>
+
+            <!-- Sekcja kosztów i opłat Prepaid / Collect -->
+            <div class="awb-charges-grid">
+              <div class="awb-cell white" style="padding:1.4mm 1.8mm;">
+                <div class="awb-lbl">Koszty i opłaty przewozowe <span class="awb-sub">/ Prepaid &amp; Collect Charges</span></div>
+                <table class="awb-charge-tbl">
+                  <thead>
+                    <tr>
+                      <th style="width:46%;">Składnik opłaty</th>
+                      <th style="width:27%;">Prepaid (PP)</th>
+                      <th style="width:27%;">Collect (CC)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Fracht wagowy / Weight Charge</td>
+                      <td><input type="text" class="awb-charge-inp" data-air="pp_weight" value="${esc(appState.air.pp_weight)}" oninput="refreshAirTotals()" /></td>
+                      <td><input type="text" class="awb-charge-inp" data-air="cc_weight" value="${esc(appState.air.cc_weight)}" oninput="refreshAirTotals()" /></td>
+                    </tr>
+                    <tr>
+                      <td>Opłata od wartości / Valuation</td>
+                      <td><input type="text" class="awb-charge-inp" data-air="pp_val" value="${esc(appState.air.pp_val)}" oninput="refreshAirTotals()" /></td>
+                      <td><input type="text" class="awb-charge-inp" data-air="cc_val" value="${esc(appState.air.cc_val)}" oninput="refreshAirTotals()" /></td>
+                    </tr>
+                    <tr>
+                      <td>Podatki i inne / Tax &amp; Other</td>
+                      <td><input type="text" class="awb-charge-inp" data-air="pp_other" value="${esc(appState.air.pp_other)}" oninput="refreshAirTotals()" /></td>
+                      <td><input type="text" class="awb-charge-inp" data-air="cc_other" value="${esc(appState.air.cc_other)}" oninput="refreshAirTotals()" /></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Razem / Total</strong></td>
+                      <td style="text-align:right;font-weight:800;"><span data-air-sum-pp>0,00</span></td>
+                      <td style="text-align:right;font-weight:800;"><span data-air-sum-cc>0,00</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="awb-cell tinted" style="padding:1.4mm 1.8mm;">
+                <div class="awb-lbl">Pozostałe opłaty i warunki <span class="awb-sub">/ Other Charges (AWC, FSC, SSC)</span></div>
+                <textarea class="awb-val" data-max-pt="8.2" data-min-pt="6.5" data-air="other_charges_note" style="min-height:22mm;">${esc(appState.air.other_charges_note)}</textarea>
+              </div>
+            </div>
+
+            <!-- Klauzula odpowiedzialności -->
+            <div class="awb-clause-box">
+              <strong>Oświadczenie nadawcy / Shipper's Certification:</strong> Nadawca potwierdza, że dane zawarte w niniejszym liście przewozowym są zgodne ze stanem faktycznym, a towar został prawidłowo zapakowany i opisany zgodnie z przepisami IATA / Konwencji Montrealskiej.
+            </div>
+
+            <!-- Miejsce i data wystawienia oraz podpisy nadawcy i przewoźnika -->
+            <div class="awb-sign-row">
+              <div class="awb-sign-cell">
+                <div class="awb-lbl">Podpis nadawcy <span class="awb-sub">/ Signature of Shipper or his Agent</span></div>
+                <input type="text" class="awb-inline-inp" data-air="shipper_sign_txt" value="${esc(appState.air.shipper_sign_txt)}" />
+                ${sigImg}
+              </div>
+              <div class="awb-sign-cell white">
+                <div>
+                  <div class="awb-lbl">Miejsce i data wystawienia <span class="awb-sub">/ Executed on (Date) / At (Place)</span></div>
+                  <input type="text" class="awb-inline-inp" data-air="issued_place_date" value="${esc(appState.air.issued_place_date)}" />
+                </div>
+                <div style="margin-top:2mm;">
+                  <div class="awb-lbl">Podpis przewoźnika <span class="awb-sub">/ Signature of Issuing Carrier or its Agent</span></div>
+                  <input type="text" class="awb-inline-inp" data-air="carrier_sign_txt" value="${esc(appState.air.carrier_sign_txt)}" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="awb-footer-note">
+          <span>${esc(meta.code)} • ${copy.name} (${copy.badge})</span>
+          <span>Egzemplarz ${copy.n} z ${list.length}</span>
+        </div>
+      </article>
+    `).join("");
+
+    wireInputs();
+    refreshAirTotals();
+    runAutoFit();
+  }
+
+  function wireInputs() {
+    document.querySelectorAll("[data-air]").forEach((el) => {
+      const k = el.getAttribute("data-air");
+      if ("value" in el) {
+        if (el.value !== appState.air[k]) el.value = appState.air[k];
+        el.oninput = function() {
+          appState.air[k] = this.value;
+          document.querySelectorAll(`[data-air="${k}"]`).forEach((peer) => {
+            if (peer !== this && "value" in peer) peer.value = this.value;
+          });
+          if (k === "awb_prefix" || k === "awb_serial") {
+            syncAirlineFromPrefix();
+            updateAwbCheckBadge();
+          }
+          if (k === "pp_weight" || k === "cc_weight" || k === "pp_val" || k === "cc_val" || k === "pp_other" || k === "cc_other") {
+            refreshAirTotals();
+          }
+          runAutoFit();
+        };
+      }
+    });
+  }
+
+  function initPad(canvasId, propName) {
+    const c = document.getElementById(canvasId);
+    if (!c) return;
+    const ctx = c.getContext("2d");
+    ctx.strokeStyle = "#0f172a";
+    ctx.lineWidth = 2;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+
+    let active = false;
+    let lx = 0;
+    let ly = 0;
+
+    function pt(ev) {
+      const r = c.getBoundingClientRect();
+      const cx = ev.touches ? ev.touches[0].clientX : ev.clientX;
+      const cy = ev.touches ? ev.touches[0].clientY : ev.clientY;
+      return { x: ((cx - r.left) / r.width) * c.width, y: ((cy - r.top) / r.height) * c.height };
+    }
+
+    function down(ev) {
+      ev.preventDefault();
+      active = true;
+      const p = pt(ev);
+      lx = p.x;
+      ly = p.y;
+    }
+
+    function move(ev) {
+      if (!active) return;
+      ev.preventDefault();
+      const p = pt(ev);
+      ctx.beginPath();
+      ctx.moveTo(lx, ly);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+      lx = p.x;
+      ly = p.y;
+    }
+
+    function up() {
+      if (!active) return;
+      active = false;
+      appState[propName] = c.toDataURL("image/png");
+      drawAirPages();
+    }
+
+    c.addEventListener("mousedown", down);
+    c.addEventListener("mousemove", move);
+    window.addEventListener("mouseup", up);
+    c.addEventListener("touchstart", down, { passive: false });
+    c.addEventListener("touchmove", move, { passive: false });
+    window.addEventListener("touchend", up);
+  }
+
+  window.wipePad = function() {
+    const c = document.getElementById("padAir");
+    if (c) c.getContext("2d").clearRect(0, 0, c.width, c.height);
+    appState.airSig = "";
+    drawAirPages();
+  };
+
+  window.resetActiveForm = function() {
+    Object.keys(appState.air).forEach((k) => { appState.air[k] = ""; });
+    const sel = document.getElementById("selAirlinePrefix");
+    if (sel) sel.value = "";
+    appState.cargo = Array.from({ length: 3 }, () => ({
+      pieces: "",
+      weight: "",
+      rclass: "",
+      charge_wt: "",
+      rate: "",
+      total: "",
+      nature: "",
+      dimensions: "",
+      origin_country: ""
+    }));
+    appState.airSig = "";
+    const c = document.getElementById("padAir");
+    if (c) c.getContext("2d").clearRect(0, 0, c.width, c.height);
+    drawAirCargoForm();
+    drawAirPages();
+    updateAwbCheckBadge();
+  };
+
+  function askSingleDocConfirmation(docLabel) {
+    return new Promise((resolve) => {
+      singleDocConfirmResolver = resolve;
+      const modal = document.getElementById("singleDocConfirmModal");
+      const desc = document.getElementById("confirmModalDesc");
+      if (desc) {
+        desc.textContent = `Zaznaczono tylko jeden dokument: ${docLabel}. Czy na pewno wygenerować i wysłać tylko ten dokument (na Twój adres e-mail oraz na ${LOCKED_TEACHER_EMAIL})?`;
+      }
+      if (modal) modal.classList.add("open");
+    });
+  }
+
+  window.resolveSingleDocConfirm = function(confirmed) {
+    const modal = document.getElementById("singleDocConfirmModal");
+    if (modal) modal.classList.remove("open");
+    const resolver = singleDocConfirmResolver;
+    singleDocConfirmResolver = null;
+    if (typeof resolver === "function") resolver(Boolean(confirmed));
+  };
+
+  async function renderPagesToPdfBase64(pageNodes, fileName) {
+    const A4_PX_WIDTH = 794;
+    const A4_PX_MIN_HEIGHT = 1122;
+
+    const tempWrapper = document.createElement("div");
+    tempWrapper.style.position = "fixed";
+    tempWrapper.style.left = "0";
+    tempWrapper.style.top = "0";
+    tempWrapper.style.width = A4_PX_WIDTH + "px";
+    tempWrapper.style.minWidth = A4_PX_WIDTH + "px";
+    tempWrapper.style.maxWidth = A4_PX_WIDTH + "px";
+    tempWrapper.style.height = "auto";
+    tempWrapper.style.overflow = "hidden";
+    tempWrapper.style.zIndex = "99990";
+    tempWrapper.style.background = "#ffffff";
+    tempWrapper.style.pointerEvents = "none";
+    tempWrapper.style.margin = "0";
+    tempWrapper.style.padding = "0";
+
+    const clonedPages = pageNodes.map((node) => {
+      const clone = node.cloneNode(true);
+      clone.style.display = "block";
+      clone.style.visibility = "visible";
+      clone.style.opacity = "1";
+      clone.style.boxShadow = "none";
+      clone.style.border = "none";
+      clone.style.margin = "0";
+      clone.style.width = A4_PX_WIDTH + "px";
+      clone.style.minWidth = A4_PX_WIDTH + "px";
+      clone.style.maxWidth = A4_PX_WIDTH + "px";
+      clone.style.minHeight = A4_PX_MIN_HEIGHT + "px";
+      clone.style.boxSizing = "border-box";
+      clone.style.background = "#ffffff";
+
+      const origInputs = Array.from(node.querySelectorAll("input, textarea, select"));
+      const clonedInputs = Array.from(clone.querySelectorAll("input, textarea, select"));
+      clonedInputs.forEach((inp, idx) => {
+        const src = origInputs[idx];
+        if (!src) return;
+        const div = document.createElement("div");
+        const cs = window.getComputedStyle(src);
+        div.textContent = src.value || "";
+        div.style.whiteSpace = "pre-wrap";
+        div.style.wordBreak = "break-word";
+        div.style.fontFamily = cs.fontFamily;
+        div.style.fontSize = cs.fontSize;
+        div.style.fontWeight = cs.fontWeight;
+        div.style.color = cs.color;
+        div.style.lineHeight = cs.lineHeight;
+        inp.replaceWith(div);
+      });
+
+      return clone;
+    });
+
+    clonedPages.forEach((c) => tempWrapper.appendChild(c));
+    document.body.appendChild(tempWrapper);
+
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+    try {
+      if (typeof html2pdf !== "function") {
+        throw new Error("Biblioteka html2pdf nie została załadowana.");
+      }
+
+      let pdfObj = null;
+      for (let i = 0; i < clonedPages.length; i++) {
+        const worker = html2pdf().set({
+          margin: 0,
+          filename: fileName,
+          image: { type: "jpeg", quality: 0.92 },
+          html2canvas: {
+            scale: 1.5,
+            x: 0,
+            y: 0,
+            width: A4_PX_WIDTH,
+            windowWidth: A4_PX_WIDTH,
+            scrollX: 0,
+            scrollY: 0,
+            useCORS: true,
+            allowTaint: true,
+            backgroundColor: "#ffffff",
+            logging: false
+          },
+          jsPDF: { unit: "mm", format: "a4", orientation: "portrait", compress: false }
+        }).from(clonedPages[i]);
+
+        const canvas = await worker.toCanvas().get("canvas");
+        const imgData = canvas.toDataURL("image/jpeg", 0.92);
+
+        if (i === 0) {
+          pdfObj = await worker.toPdf().get("pdf");
+          const totalP = pdfObj.getNumberOfPages();
+          for (let p = totalP; p > 1; p--) {
+            pdfObj.deletePage(p);
+          }
+          const { jsPDF } = window.jspdf || {};
+          if (jsPDF) {
+            pdfObj = new jsPDF({ unit: "mm", format: "a4", orientation: "portrait", compress: false });
+            pdfObj.addImage(imgData, "JPEG", 0, 0, 210, 297);
+          }
+        } else {
+          pdfObj.addPage("a4", "portrait");
+          pdfObj.addImage(imgData, "JPEG", 0, 0, 210, 297);
+        }
+      }
+
+      const bytes = new Uint8Array(pdfObj.output("arraybuffer"));
+      let binaryStr = "";
+      const chunkSize = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        binaryStr += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+      }
+      return btoa(binaryStr);
+    } finally {
+      tempWrapper.remove();
+    }
+  }
+
+  window.sendSelectedDocumentsEmail = async function() {
+    const awbChecked = Boolean(document.getElementById("chkDocAwb")?.checked);
+    const mawbChecked = Boolean(document.getElementById("chkDocMawb")?.checked);
+    const hawbChecked = Boolean(document.getElementById("chkDocHawb")?.checked);
+    const mailInput = document.getElementById("studentMailInput");
+    const studentEmail = String(mailInput?.value || "").trim();
+
+    const selectedModes = [];
+    if (awbChecked) selectedModes.push({ key: "awb", label: "AWB (Lotniczy list przewozowy)" });
+    if (mawbChecked) selectedModes.push({ key: "mawb", label: "MAWB (Główny lotniczy list przewozowy)" });
+    if (hawbChecked) selectedModes.push({ key: "hawb", label: "HAWB (Domowy lotniczy list przewozowy)" });
+
+    if (selectedModes.length === 0) {
+      showToast("Zaznacz przynajmniej jeden dokument lotniczy (AWB, MAWB lub HAWB).", "err");
+      return;
+    }
+
+    if (!studentEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(studentEmail)) {
+      showToast("Wpisz poprawny adres e-mail ucznia (aby otrzymać kopię).", "err");
+      mailInput?.focus();
+      return;
+    }
+
+    if (selectedModes.length === 1) {
+      const ok = await askSingleDocConfirmation(selectedModes[0].label);
+      if (!ok) return;
+    }
+
+    const topBtn = document.getElementById("topSendMailBtn");
+    const panelBtn = document.getElementById("panelSendMailBtn");
+    if (topBtn) topBtn.disabled = true;
+    if (panelBtn) panelBtn.disabled = true;
+
+    const prevMode = appState.mode;
+
+    try {
+      showToast("Generowanie PDF i wysyłka na e-mail ucznia oraz " + LOCKED_TEACHER_EMAIL + "...", "info");
+
+      const combinedPages = [];
+      for (const item of selectedModes) {
+        appState.mode = item.key;
+        drawAirPages();
+        const pages = Array.from(document.querySelectorAll("#airPreview .awb-page"));
+        pages.forEach((p) => combinedPages.push(p));
+      }
+
+      const tagParts = selectedModes.map((m) => m.key);
+      const docTag = tagParts.join("-") || "awb";
+
+      const fullAwbNo = [appState.air.awb_prefix, appState.air.awb_serial].filter(Boolean).join("-");
+      const rawRef = String(fullAwbNo || appState.air.house_no || "lotniczy").trim();
+      const safeRef = rawRef.replace(/[^a-zA-Z0-9_-]/g, "_") || "lotniczy";
+      const fileName = `${docTag}-${safeRef}.pdf`;
+
+      const pdfBase64 = await renderPagesToPdfBase64(combinedPages, fileName);
+
+      const response = await fetch(APPS_SCRIPT_WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          token: APPS_SCRIPT_SHARED_TOKEN,
+          teacherEmail: LOCKED_TEACHER_EMAIL,
+          studentEmail: studentEmail,
+          copyToStudent: true,
+          selectedDocuments: {
+            awb: awbChecked,
+            mawb: mawbChecked,
+            hawb: hawbChecked
+          },
+          mode: docTag.toUpperCase(),
+          taskId: "AWB-MAWB-HAWB",
+          waybillNumber: rawRef,
+          fileName: fileName,
+          pdfBase64: pdfBase64,
+          generatorEngine: "html2pdf-awb-mawb-hawb"
+        })
+      });
+
+      const rawText = await response.text();
+      let result = {};
+      try {
+        result = JSON.parse(rawText);
+      } catch (_) {
+        throw new Error("Nieoczekiwana odpowiedź serwera Apps Script.");
+      }
+
+      if (result.ok) {
+        showToast(`Wysłano PDF na ${studentEmail} oraz ${LOCKED_TEACHER_EMAIL}!`, "ok");
+      } else {
+        showToast(result.error || "Błąd wysyłki po stronie serwera.", "err");
+      }
+    } catch (err) {
+      showToast("Błąd wysyłki PDF: " + (err.message || "nieznany błąd"), "err");
+    } finally {
+      appState.mode = prevMode;
+      drawAirPages();
+      if (topBtn) topBtn.disabled = false;
+      if (panelBtn) panelBtn.disabled = false;
+    }
+  };
+
+  function boot() {
+    drawAirCargoForm();
+    drawAirPages();
+    initPad("padAir", "airSig");
+    wireInputs();
+    refreshAirTotals();
+    updateAwbCheckBadge();
+    runAutoFit();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+</body>
+</html>
